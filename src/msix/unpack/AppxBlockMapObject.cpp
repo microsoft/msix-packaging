@@ -34,8 +34,8 @@ namespace MSIX {
     static Block GetBlock(const ComPtr<IXmlElement>& element, std::uint64_t fallbackSize)
     {
         Block result {0};
-        auto sizeAttr = GetNumber<std::uint64_t>(element, XmlAttributeName::Size, -1);
-        if (sizeAttr == -1)
+        auto sizeAttr = GetNumber<std::uint64_t>(element, XmlAttributeName::Size, static_cast<std::uint64_t>(-1));
+        if (sizeAttr == static_cast<std::uint64_t>(-1))
         {
             result.blockSize = BLOCKMAP_BLOCK_SIZE;
             result.compressedSize = fallbackSize;

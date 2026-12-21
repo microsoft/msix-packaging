@@ -184,7 +184,7 @@ namespace MSIX {
         // Can't seek beyond the end of the uncompressed stream
         seekPosition.QuadPart = std::min(seekPosition.QuadPart, static_cast<LONGLONG>(m_uncompressedSize));
 
-        if (seekPosition.QuadPart != m_seekPosition)
+        if (static_cast<ULONGLONG>(seekPosition.QuadPart) != m_seekPosition)
         {
             m_seekPosition = seekPosition.QuadPart;
             // If the caller is trying to seek back to an earlier
